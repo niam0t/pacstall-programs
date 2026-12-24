@@ -31,6 +31,10 @@ package() {
   done
 
   install -Dm755 "godot" -t "${pkgdir}/usr/bin/"
+
+  # Prefer Wayland, falling back to another available display driver.
+  sed -i 's|^Exec=godot %f$|Exec=godot --display-driver wayland %f|' org.godotengine.Godot.desktop
+
   install -Dm644 "icon.svg" "${pkgdir}/usr/share/pixmaps/${gives}.svg"
   install -Dm644 "org.godotengine.Godot.desktop" "${pkgdir}/usr/share/applications/godot.desktop"
   install -Dm644 "org.godotengine.Godot.xml" "${pkgdir}/usr/share/mime/packages/godot.xml"
