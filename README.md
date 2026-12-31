@@ -52,6 +52,35 @@ Additionally, we have created the following tools to improve package maintenance
 | [quality-assurance.sh](https://github.com/pacstall/pacstall/blob/master/misc/scripts/quality-assurance.sh) | test PRs before being merged | `pacstall -Qa` (built-in, pacstall) |
 | [srcinfo.sh](https://github.com/pacstall/pacstall-programs/blob/master/scripts/srcinfo.sh) | generate and read repo data | `./scripts/srcinfo.sh` (built-in, pacstall-programs) |
 
+## Outdated packages
+
+This report is generated from package .SRCINFO metadata. GitHub source URLs are mapped to their repository's latest stable release and compared with the packaged pkgver. Only packages confirmed to be behind upstream are listed.
+
+<!-- package-tracker:start -->
+
+_The report will be populated when the Package release tracker workflow is run for the first time._
+
+<!-- package-tracker:end -->
+
+The tracker runs daily and after package metadata changes on master. It can also be started manually from Actions → Package release tracker → Run workflow.
+
+Automatic detection currently supports GitHub Releases. Packages with non-GitHub sources, ambiguous source repositories, or upstreams without GitHub Releases are counted as untracked rather than guessed. Add an override in .github/package-tracker.json to configure a package explicitly. The json provider accepts an API endpoint, a dot-separated version_path, and an optional release_url_path. The github-tags provider can be used for repositories that publish version tags without GitHub Releases. Packages ending in -git are skipped by default.
+
+Example JSON-provider override:
+
+~~~json
+{
+  "some-package": {
+    "provider": "json",
+    "endpoint": "https://example.org/api/releases/latest",
+    "version_path": "release.version",
+    "release_url_path": "release.url"
+  }
+}
+~~~
+
+If a network request or version comparison fails, the workflow stops without replacing the previous report.
+
 ## License
 
 Pacstall programs are licensed under the MIT License.

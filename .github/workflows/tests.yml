@@ -235,3 +235,20 @@ jobs:
                 echo "::endgroup::"
               fi
           done
+
+  package-release-tracker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Test package tracker
+        run: python3 -m unittest discover -s tests -v
+
