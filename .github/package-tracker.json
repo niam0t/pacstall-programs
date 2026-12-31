@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "exclude_suffixes": [
+    "-git"
+  ],
+  "packages": {
+    "godot-bin": {
+      "provider": "github-release",
+      "repository": "godotengine/godot",
+      "version_regex": "^(?P<version>[0-9]+(?:\\.[0-9]+)+)(?:-stable)?$"
+    },
+    "bun-bin": {
+      "version_regex": "^bun-v(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "deskcut-deb": {
+      "version_regex": "^stable-(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "ffnvcodec-headers": {
+      "version_regex": "^n(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "github-desktop-deb": {
+      "version_regex": "^release-(?P<version>[0-9]+([.][0-9]+)+)-linux[0-9]+$"
+    },
+    "insomnia-deb": {
+      "version_regex": "^core@(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "jq-bin": {
+      "version_regex": "^jq-(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "kvantum": {
+      "version_regex": "^V(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "lf-bin": {
+      "version_regex": "^r(?P<version>[0-9]+)$"
+    },
+    "libxkbcommon": {
+      "version_regex": "^xkbcommon-(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "mercury-browser-deb": {
+      "version_regex": "^v?[.](?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "paper-icon-theme": {
+      "version_regex": "^v?[.](?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "qt6-style-kvantum": {
+      "version_regex": "^V(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "temurin-21-jdk": {
+      "version_regex": "^jdk-(?P<version>[0-9]+([.][0-9]+)+[+][0-9]+)$"
+    },
+    "thorium-arm64-deb": {
+      "version_regex": "^M(?P<version>[0-9]+([.][0-9]+)+)$"
+    },
+    "thorium-deb": {
+      "version_regex": "^M(?P<version>[0-9]+([.][0-9]+)+)$"
+    }
+  }
+}
